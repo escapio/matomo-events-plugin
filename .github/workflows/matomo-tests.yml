@@ -36,12 +36,12 @@ jobs:
         php: [ '7.2', '8.2' ]
         target: ['minimum_required_matomo', 'maximum_supported_matomo']
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           lfs: true
           persist-credentials: false
       - name: Run tests
-        uses: matomo-org/github-action-tests@main
+        uses: matomo-org/github-action-tests@0d9fdd4925ba417d7ab12f6dc79cd0c21ecc7d2e # main, 2026-11-25
         with:
           plugin-name: 'EventsExporter'
           php-version: ${{ matrix.php }}
