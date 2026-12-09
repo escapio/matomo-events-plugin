@@ -29,19 +29,19 @@ concurrency:
 
 jobs:
   PluginTests:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         php: [ '7.2', '8.2' ]
         target: ['minimum_required_matomo', 'maximum_supported_matomo']
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           lfs: true
           persist-credentials: false
       - name: Run tests
-        uses: matomo-org/github-action-tests@main
+        uses: escapio/matomo-github-action-tests@2e421564bdd971eb9dd4924df5755a82f9a17322 # fork of matomo-org/github-action-tests 0d9fdd4, internal actions pinned
         with:
           plugin-name: 'EventsExporter'
           php-version: ${{ matrix.php }}
