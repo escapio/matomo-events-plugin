@@ -41,7 +41,7 @@ jobs:
           lfs: true
           persist-credentials: false
       - name: Run tests
-        uses: matomo-org/github-action-tests@0d9fdd4925ba417d7ab12f6dc79cd0c21ecc7d2e # main, 2026-11-25
+        uses: escapio/matomo-github-action-tests@2e421564bdd971eb9dd4924df5755a82f9a17322 # fork of matomo-org/github-action-tests 0d9fdd4, internal actions pinned
         with:
           plugin-name: 'EventsExporter'
           php-version: ${{ matrix.php }}
